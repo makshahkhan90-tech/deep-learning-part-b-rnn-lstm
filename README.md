@@ -15,4 +15,4 @@ py -m pip install torch scikit-learn matplotlib
 py Train.py
 
 ## Demo
-https://www.meta.ai/share/a/0034a3b8-d7c6-4b68-a6eb-7e755678742b
+https://deep-learning-part-b-rnn-lstm.vercel.app/
