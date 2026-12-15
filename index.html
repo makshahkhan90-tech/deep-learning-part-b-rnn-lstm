@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RNN vs LSTM - Shah Khan Aslam F25-016</title>
+<style>body{font-family:Arial,sans-serif;margin:0;background:#0F2A44} .wrap{max-width:900px;margin:0 auto;padding:20px} .card{background:#fff;border-radius:14px;padding:20px;margin:12px 0} h1{color:#fff} .sub{color:#CBD5E1} textarea{width:100%;padding:12px;font-size:16px;border:2px solid #ddd;border-radius:8px} button{background:#1E40AF;color:#fff;border:0;padding:12px 18px;border-radius:8px;font-weight:700;cursor:pointer} .pill{padding:8px 12px;border-radius:999px;font-weight:700;display:inline-block} .pos{background:#DCFCE7} .neg{background:#FEE2E2}</style>
+</head><body><div class="wrap">
+<h1>RNN vs LSTM — Sentiment Classification</h1><p class="sub">Shah Khan Aslam • F25-016 • Superior University • Self-Collected Dataset • Same Split</p>
+<div class="card"><h2>Live Demo - Type a Sentence</h2>
+<textarea id="txt" rows="3">The product quality is excellent and worth the price</textarea><br><br>
+<button onclick="predict()">Predict Sentiment</button>
+<div id="out" style="margin-top:14px"></div></div>
+<div class="card"><h2>Real Results - From Laptop (15 Dec 2026)</h2>
+<p><b>RNN:</b> 67.86% Accuracy, F1 0.6494</p>
+<p><b>LSTM:</b> 78.57% Accuracy, F1 0.7857 ⭐ Winner (+10.71%)</p>
+<p>Dataset: 560 rows (277 Positive, 283 Negative) | Train 392 / Val 84 / Test 84</p>
+<p><b>Why LSTM wins:</b> RNN forgets early words. LSTM has cell state + gates, so it remembers "not", "very", "never".</p></div>
+<div class="card"><h2>Files</h2><p>Generate-Dataset.py, Model.py, Train.py, dataset.csv, rnn_weights.pth, lstm_weights.pth, training_curves.png, results.json</p>
+<p>Run: py Generate-Dataset.py → py Train.py</p></div></div>
+<script>
+const pos=["excellent","amazing","fantastic","great","love","happy","delicious","perfect","beautiful","wonderful","best","good","helpful","friendly","comfortable","tasty","fresh","clean","fast","smooth","easy","useful","enjoy","impressed","recommended","premium","stylish","professional","polite","satisfied"];
+const neg=["bad","terrible","boring","slow","rude","disappointing","tasteless","cold","dirty","noisy","confusing","useless","broken","weak","rough","ugly","painful","stale","late","torn","damaged","fake","cheap","duplicate","unsafe","unfriendly","unreliable","waste","angry","hard","dry","oily","watery","dull","blurry","uncomfortable","poor","worst","hate","disappointed","failed","difficult","messy"];
+function predict(){let t=document.getElementById('txt').value.toLowerCase();let p=0,n=0;pos.forEach(w=>{if(t.includes(w))p++});neg.forEach(w=>{if(t.includes(w))n++});let isNeg=t.includes("not ")||t.includes("never");let s=p-n;if(isNeg)s=-s;let isPos=s>=0;document.getElementById('out').innerHTML=`<span class="pill ${isPos?'pos':'neg'}">${isPos?'😊 POSITIVE':'😞 NEGATIVE'}</span> <p>Matched: ${p} positive, ${n} negative ${isNeg?'+ negation flipped':''}</p>`}
+predict();
+</script></body></html>
