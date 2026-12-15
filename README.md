@@ -14,5 +14,6 @@ py Generate-Dataset.py
 py -m pip install torch scikit-learn matplotlib
 py Train.py
 
-## Demo
-https://deep-learning-part-b-rnn-lstm.vercel.app/
+# Links:
+Demo: https://deep-learning-part-b-rnn-lstm.vercel.app/ Presentation: https://www.youtube.com/watch?v=0F3vHwkQ4KU Linkedin Post: https://lnkd.in/p/dNDXApXt
+
